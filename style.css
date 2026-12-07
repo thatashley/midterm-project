@@ -1,0 +1,461 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: #050505;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: -apple-system, system-ui, sans-serif;
+}
+
+#cover {
+    position: fixed;
+    inset: 0;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+#cover.hide {
+    display: none;
+}
+
+#cover h1 {
+    font-size: 50px;
+    color: white;
+}
+
+#cover button {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+}
+
+#enterBtn {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    padding: 12px 48px;
+    color: white;
+    background: none;
+    border: 4px solid white;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+#enterBtn:hover {
+    background: #555;
+}
+
+#title {
+    color: white;
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0 0 8px;
+}
+
+#scene {
+    width: min(100vw, 1000px);
+    max-height: 80vh;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===== 充電線 ===== */
+#cable,
+#tail {
+    fill: none;
+    stroke: #cfcfcf;
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+#tail.scorched {
+    stroke: #2a1508;
+}
+
+#burntCable {
+    fill: none;
+    stroke: #2a1508;
+    stroke-width: 7;
+    stroke-linecap: butt;
+}
+
+/* ===== 插頭 ===== */
+.plug-body {
+    fill: #ccc;
+    transition: fill .3s;
+}
+
+#plugInner {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.burnt .plug-body {
+    fill: #2b1a10;
+}
+
+/* 燒起來時，滑鼠移到手機那端的接頭會變手指 */
+#scene.fuse #phone {
+    cursor: pointer;
+}
+
+/* 拔掉：手機往上移開，接頭留在線上 */
+#phone>* {
+    transition: transform .25s ease-out;
+}
+
+#phone.unplugged> :not(#phoneConnector) {
+    transform: translateY(-22px);
+}
+
+/* 插錯時彈開的動畫 */
+.bounce {
+    animation: bounce .45s ease-out;
+}
+
+@keyframes bounce {
+    30% {
+        transform: translate(15px, -25px) rotate(20deg);
+    }
+
+    60% {
+        transform: translate(-6px, 6px) rotate(-10deg);
+    }
+}
+
+/* ===== 插座 ===== */
+#socket,
+#fake {
+    opacity: 0.03;
+    transition: opacity .2s;
+}
+
+.socket-body {
+    fill: #888;
+    stroke: #444;
+    stroke-width: 1;
+}
+
+.socket-hole {
+    fill: #000;
+}
+
+.volt {
+    fill: #5a2a2a;
+    font-size: 10px;
+    font-weight: bold;
+    text-anchor: middle;
+}
+
+/* ===== 手機 ===== */
+.phone-body {
+    fill: #2a2a2a;
+    stroke: #555;
+    stroke-width: 2;
+}
+
+#phoneScreen {
+    fill: #0b0b0b;
+    transition: fill .5s;
+}
+
+#phoneScreen.charging {
+    fill: #0f2a14;
+}
+
+#phoneScreen.dead {
+    fill: #000;
+}
+
+.battery {
+    fill: none;
+    stroke: #aaa;
+    stroke-width: 1.5;
+}
+
+.battery-tip {
+    fill: #aaa;
+}
+
+#batteryFill {
+    fill: #e53935;
+}
+
+#batteryText {
+    fill: #e53935;
+    font-size: 10px;
+    text-anchor: middle;
+}
+
+.connector {
+    fill: #ccc;
+}
+
+#phone.boom {
+    animation: boom .5s;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes boom {
+    20% {
+        transform: translate(-6px, 3px) rotate(-8deg) scale(1.1);
+    }
+
+    40% {
+        transform: translate(6px, -3px) rotate(8deg);
+    }
+
+    60% {
+        transform: translate(-4px, 2px) rotate(-4deg);
+    }
+}
+
+/* ===== 火花 ===== */
+#fuseHead {
+    fill: #fff8e1;
+    filter: drop-shadow(0 0 6px #ff9800) drop-shadow(0 0 12px #ff5722);
+}
+
+.pop {
+    fill: #ffab40;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+/* ===== 提示詞 ===== */
+#hint {
+    color: white;
+    margin: 14px 0 0;
+    min-height: 1.5em;
+    text-align: center;
+}
+
+/* ===== 爆炸閃光 ===== */
+#flash {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+}
+
+#flash.on {
+    animation: flash .7s ease-out;
+}
+
+@keyframes flash {
+    10% {
+        opacity: 1;
+        background: #fff;
+    }
+
+    30% {
+        opacity: .2;
+    }
+
+    45% {
+        opacity: .9;
+        background: #ffe082;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ===== 充電畫面 ===== */
+#chargeScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#chargeScreen.hide {
+    display: none;
+}
+
+.big-battery {
+    position: relative;
+    width: 160px;
+    height: 70px;
+    border: 4px solid rgba(255, 255, 255, .35);
+    border-radius: 16px;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.big-battery::after {
+    /* 電池右邊的小凸點 */
+    content: '';
+    position: absolute;
+    right: -12px;
+    top: 22px;
+    width: 6px;
+    height: 18px;
+    background: rgba(255, 255, 255, .35);
+    border-radius: 0 4px 4px 0;
+}
+
+#bigFill {
+    height: 100%;
+    width: 2%;
+    background: #34c759;
+    border-radius: 9px;
+    transition: width 1s linear;
+}
+
+#chargePct {
+    font-size: 44px;
+    font-weight: 300;
+    margin: 24px 0 4px;
+}
+
+#chargeLeft {
+    font-size: 15px;
+    color: #aaa;
+    margin: 0 0 4px;
+}
+
+#chargeNote {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+/* ===== iPhone 風格密碼畫面 ===== */
+#lock {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #1c2541 0%, #0b0c10 70%);
+    color: #fff;
+    transition: opacity .3s;
+}
+
+#lock.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lock-inner {
+    text-align: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column
+}
+
+#lockTitle {
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+#lockSub {
+    font-size: 13px;
+    color: #bbb;
+    margin: 0 0 22px;
+    min-height: 1.2em;
+}
+
+#dots {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 36px;
+}
+
+#dots span {
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+}
+
+#dots span.filled {
+    background: #fff;
+}
+
+#dots.shake {
+    animation: shake .4s;
+}
+
+@keyframes shake {
+
+    20%,
+    60% {
+        transform: translateX(-12px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(12px);
+    }
+}
+
+#keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 76px);
+    gap: 16px 24px;
+}
+
+.key {
+    width: 76px;
+    height: 76px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+}
+
+.key:active {
+    background: rgba(255, 255, 255, .4);
+}
+
+.key .num {
+    font-size: 30px;
+    line-height: 1;
+}
+
+.key .letters {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.key.text {
+    background: none;
+    font-size: 15px;
+}
+
+.key.blank {
+    visibility: hidden;
+}

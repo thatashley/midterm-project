@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Charge Your Phone!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="cover">
+        <h1>Charge Your Phone!</h1>
+        <button id="enterBtn">ENTER</button>
+    </div>
+
+    <h1 id="title">Charge Your Phone!</h1>
+
+    <svg id="scene" viewBox="0 0 800 500">
+
+        <!-- 真的插座（110V，直的兩個孔）：位置由 JS 隨機決定 -->
+        <g id="socket">
+            <rect class="socket-body" x="-20" y="-20" width="40" height="40" rx="6" />
+            <rect class="socket-hole" x="-11" y="-7" width="4" height="14" />
+            <rect class="socket-hole" x="7" y="-7" width="4" height="14" />
+            <text class="volt" x="0" y="17">110V</text>
+        </g>
+
+        <!-- 陷阱插座（220V，橫的兩個孔）：長得很像，插了會燒起來 -->
+        <g id="fake">
+            <rect class="socket-body" x="-20" y="-20" width="40" height="40" rx="6" />
+            <rect class="socket-hole" x="-9" y="-9" width="18" height="4" />
+            <rect class="socket-hole" x="-9" y="3" width="18" height="4" />
+            <text class="volt" x="0" y="17">220V</text>
+        </g>
+
+        <!-- 充電線：路徑由 JS 隨機產生，摸過的部分才會顯示 -->
+        <path id="cable" />
+
+        <!-- 燒焦的線 -->
+        <path id="burntCable" />
+
+        <!-- 插頭被移動時，從線尾拉出來的那一段 -->
+        <line id="tail" class="hidden" />
+
+        <!-- 插頭：摸完整條線才出現 -->
+        <g id="plug" class="hidden">
+            <g id="plugInner">
+                <rect class="plug-body" x="-20" y="-20" width="40" height="40" rx="6" />
+            </g>
+        </g>
+
+        <!-- 手機 -->
+        <g id="phone">
+            <rect class="phone-body" x="20" y="260" width="60" height="120" rx="10" />
+            <rect id="phoneScreen" x="26" y="272" width="48" height="96" rx="4" />
+            <rect class="battery" x="38" y="310" width="22" height="11" rx="2" />
+            <rect class="battery-tip" x="60" y="313" width="3" height="5" />
+            <rect id="batteryFill" x="40" y="312" width="3" height="7" />
+            <text id="batteryText" x="50" y="338">1%</text>
+            <rect id="phoneConnector" class="connector" x="44" y="378" width="12" height="12" rx="2" />
+        </g>
+
+        <!-- 火花頭和噴出的火星 -->
+        <circle id="fuseHead" r="6" class="hidden" />
+        <g id="sparks"></g>
+    </svg>
+
+    <p id="hint">Please find your charger by touching the line with your mouse...</p>
+
+    <!-- 爆炸時的閃光 -->
+    <div id="flash"></div>
+
+    <!-- 充電畫面 -->
+    <div id="chargeScreen" class="hide">
+        <div class="big-battery">
+            <div id="bigFill"></div>
+        </div>
+        <p id="chargePct">2%</p>
+        <p id="chargeLeft">60:00 before fully charged.</p>
+        <p id="chargeNote">You are not allowed to play until the battery is fully charged.</p>
+    </div>
+
+    <!-- iPhone 風格密碼畫面 -->
+    <div id="lock">
+        <div class="lock-inner">
+            <p id="lockTitle">Set your passcode</p>
+            <p id="lockSub">Please enter a 6-digit passcode</p>
+            <div id="dots"></div>
+            <div id="keypad"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

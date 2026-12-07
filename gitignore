@@ -1,0 +1,11 @@
+# 環境變數 / 本機設定（以後如果有金鑰，放這裡就不會被上傳）
+.env
+.env.*
+config.js
+
+# Vercel
+.vercel
+
+# 系統檔
+.DS_Store
+Thumbs.db
